@@ -1,8 +1,8 @@
-> This page is written from [`docs/`](https://github.com/Derek3rd/raintile/tree/nightly/docs) of the repository; edits go there, not here.
+> This page is written from [`docs/`](https://github.com/Derek3rd/raintile/tree/main/docs) of the repository; edits go there, not here.
 
 # Raintile Guide
 
-Complete reference for Raintile. For a presentation and installation steps see the [README](https://github.com/Derek3rd/raintile/blob/nightly/README.md).
+Complete reference for Raintile. For a presentation and installation steps see the [README](https://github.com/Derek3rd/raintile/blob/main/README.md).
 
 ## Contents
 
@@ -66,7 +66,7 @@ Without the HotKey plugin you can toggle it from a Windows shortcut: create a sh
 `LauncherMode` (Options > General > Screen) sets how the launcher shows on its area (`ScreenX/Y/W/H`, a monitor or its work area):
 
 - **Fullscreen** (default): all of the area.
-- **Window**: a window of `WindowW` x `WindowH` (pixels or % of the area), centred the first time. Drag an empty part of it (the background, the space around the menu) to move it: it stays where you put it. It does not hide when another program gets the focus; close it with the X, `Esc` or the shortcut.
+- **Window**: a window of `WindowW` x `WindowH` (pixels or % of the area), centred the first time. It never covers the taskbar: on the whole screen its area is the work area of that monitor, so `100%` fills the space the taskbar leaves (full screen and docked are the modes that cover it). Drag an empty part of it (the background, the space around the menu) to move it: it stays where you put it. It does not hide when another program gets the focus; close it with the X, `Esc` or the shortcut.
 - **Dock**: on a side of the screen (`DockSide`: `Left`, `Right`, `Top`, `Bottom`), `DockSize` wide (left and right) or tall (top and bottom). It comes in from that side, sliding and fading, and goes back the same way; it hides when you click outside it (`AutoHide`). With `DockEdge=1` it also opens when the mouse rests on that edge of the screen for `DockEdgeDelay` ms, but not while a full-screen program (a game, a video) is in front; move the mouse away from the edge to open it again from there.
 
 Sizes in percent (margins, menu, fonts) are of the area, not of the window, so they stay the same in every mode.
@@ -211,13 +211,15 @@ The **Dashboard** (`Categories\Dashboard.ini`, added once to existing data too) 
 - In the Options window it is among the categories like the others: name, icon, grid, **Show in the menu** (`Hidden=1` in its `[Category]` keeps any category out of the menu). Options > **Widgets** > *Add the example Dashboard* brings it back if you deleted it.
 - The data is collected by the background helper (the one of the [gamepad](#gamepad)) only while a category with widgets is on screen, every `DashInterval` ms (default 1000): with it closed nothing is measured.
 - **Modrinth instances** (widget gallery, under Games): the instances of [Modrinth App](https://modrinth.com/app), the last played first, with their icons; a click starts one. Its script reads Modrinth App's database (read only) when the category comes on screen. More cells for the tile (`Size=1x2`), more rows. Widgets can do the same for anything: see *What Raintile does for a widget* in `widgets/README.md`.
+- **Steam achievements** (widget gallery, under Games): the achievements of the Steam game played last, or of the game in the tile's *Widget setting* (its Steam app id, `WidgetOption=570`): how many are unlocked, the last ones unlocked, the locked ones most players have. A click opens the game's achievements in Steam. It needs your Steam Web API key (free, from [steamcommunity.com/dev/apikey](https://steamcommunity.com/dev/apikey)) in Options > Widgets > Steam achievements (the widget's own settings), and your profile's game details public; it asks Steam at most every 5 minutes for the same game.
+- Installed widgets with settings of their own (a key, a colour) have an entry each under Options > **Widgets**, in the menu on the left (click *Widgets* again to open or close the list); the settings are kept in the widget's folder (`settings.inc`) and survive its updates. What a single tile shows (e.g. which game) is its *Widget setting* in the tile editor instead.
 - A custom widget can have parts (`Part=1` on its meters): the highlight goes onto the part under the mouse and a click runs the part's own action (see `widgets/README.md`).
 - Widgets are left out of search, Favorites, Recent and the filters. In a sorted category they are sorted like the other tiles (by name, by when they were added...); pin them to keep them first.
 - Clicking a widget runs its `Command=`, or by default opens what fits: Task Manager (CPU, GPU, RAM, processes), the disk in Explorer, network or system settings.
 
 ### Widgets
 
-A tile becomes a widget with `Widget=` (and, for some kinds, `Param=`). In Options > Categories > *the category* > *the tile* pick **Widget** and **Widget option**. `Label=` is the title shown on the widget (by default the name of the kind), `Size=2x1` makes it larger (see [Tiles of more cells](#tiles-of-more-cells)).
+A tile becomes a widget with `Widget=` (and, for some kinds, `Param=`). In Options > Categories > *the category* > *the tile* pick **Widget** and **Widget option**. `Label=` is the title shown on the widget (by default the name of the kind; custom widgets draw their own title, if any), `Size=2x1` makes it larger (see [Tiles of more cells](#tiles-of-more-cells)).
 
 | `Widget=` | Shows | `Param=` |
 | --- | --- | --- |
@@ -256,7 +258,7 @@ A custom widget is a Rainmeter `.ini` drawn inside the tile, as part of the laun
 
 Options > Widgets > **Widget gallery** lists widgets made for Raintile, grouped by where they fit (General, Games...): **Install** downloads one to the `Widgets` folder (and offers to add it as a tile to its category: e.g. Games for a games widget; General ones to the category open last, or the Dashboard), **Add as a tile** adds it to any category, picked from a menu (the suggested one first). With nightly builds (`UpdateChannel=Nightly`) the gallery is the list of the `nightly` branch, with the widgets not released yet; **Update** appears when a newer version is out, **Remove** sends it to the Recycle Bin. A widget can run programs like any Rainmeter skin: install only the ones you trust.
 
-The list is [`widgets/index.json`](https://github.com/Derek3rd/raintile/blob/nightly/widgets/index.json) in this repository; the widgets themselves can be here (`widgets/<id>/`) or in their authors' repositories. To publish one, see [widgets/README.md](https://github.com/Derek3rd/raintile/blob/nightly/widgets/README.md).
+The list is [`widgets/index.json`](https://github.com/Derek3rd/raintile/blob/main/widgets/index.json) in this repository; the widgets themselves can be here (`widgets/<id>/`) or in their authors' repositories. To publish one, see [widgets/README.md](https://github.com/Derek3rd/raintile/blob/main/widgets/README.md).
 
 ## Categories and tiles
 
@@ -368,8 +370,8 @@ The placement is saved in the tile as `LogoPos` (where the centre of the logo go
 Logo placement, framing and the place of the [play time](#play-time) line can also be set once for all the tiles of a category, e.g. every logo on the right, every background framed on its top part or the play time at the top right. The page of a category in Options shows its tiles side by side at the top, with **All tiles** first: it holds the settings of the whole category.
 
 - **All tiles**: the large preview shows the category's framing, logo placement and play time line (a sample text) on placeholder images, or on the images of a tile chosen in **Preview on**; drag and zoom them as on a tile. They are saved in `[Category]` with the same keys (`BgFocus`, `BgZoom`, `LogoPos`, `LogoScale`, `InfoPos`), and every tile without its own follows them, the tiles added later too. The framing is relative to each image, so on other backgrounds it frames the same relative part. On the right: the grid, the logo size, the tile colour and background of the category.
-- On a tile, a chip next to **Framing**, **Logo** and **Play time** says **From All tiles** or **Own**; a dot on the small tile in the strip marks the tiles with something of their own instead of the one of All tiles (colour, background opacity, framing, logo or play time line). Moving a tile's logo, background or play time line gives it its own; the **x** on the row gives it back the one of All tiles. To change every tile at once, use All tiles.
-- **Logo** / **Framing** / **Play time** (All tiles > **Reset**): every tile of the category back to the centre at the normal size (the play time line to the top left), the category's placement included. The row also says how many tiles have a placement of their own.
+- On a tile, a chip next to **Framing**, **Logo** and **Play time** says **From All tiles** or **Own**; a dot on the small tile in the strip marks the tiles with something of their own instead of the one of All tiles (colour, background opacity, framing, logo or play time line). Moving a tile's logo, background or play time line gives it its own; the reset arrow on the row gives it back the one of All tiles. To change every tile at once, use All tiles.
+- **Logos** / **Framing** / **Play time** (All tiles > **Reset every tile**, asked first): every tile of the category back to the centre at the normal size (the play time line to the top left), the category's placement included. The row also says the current placement and how many tiles have one of their own.
 
 ## Adding games and apps
 
@@ -434,9 +436,10 @@ The sections are in the menu on the left; **Keybindings** and **Categories** ope
 | Categories > *each category* | its tiles side by side, **All tiles** first (grid, logo size, tile colour and background, framing and logo of every tile); a large preview to frame the background and place the logo; edit, drag a tile onto another category in the menu to move it there, turn imported games into normal tiles |
 | Info (at the bottom) | version and updates, your data folder, skin folder, number of categories and tiles; buttons to open `Settings.inc`, the folders, Rainmeter's Manage window and this Guide |
 
-- Every setting has a fitting control: switches, sliders (you can also type the value), choices, colour swatches (click to pick; the text field takes `R,G,B,A` or `#RRGGBBAA`), and sizes in **px** or **%** (switching unit converts the number for the main screen).
+- Every setting has a fitting control: switches, sliders with their unit (you can also type the value), choices, colour swatches (click to pick; the text field takes `R,G,B,A` or `#RRGGBBAA`), and sizes in **px** or **%** (switching unit converts the number for the main screen). The same kind of value has the same control everywhere, in the category editor too. A value that is not valid is outlined in red and not saved until it is fixed.
+- What each setting or field does is written under its name.
 - **Keybindings**: click a key and press the new one. For the open/close shortcut hold the modifiers (Ctrl, Alt, Shift, Win) and press the key. The **x** next to a key removes it. A key used by two actions is marked in red.
-- The arrow next to a setting appears when it differs from the default, and restores it.
+- The arrow next to a setting appears when it differs from the default (in the category editor: from All tiles), and restores it. The **x** empties a field (an image or an icon goes to the Recycle Bin, asked first); the bin in the header of a list deletes the entry selected (a tile, a category), asked first.
 - **Categories**: create, delete (to the Recycle Bin) and reorder categories, and edit the name, icon, grid and logo size of the selected one. Categories and tiles can also be reordered by dragging them in their list. Double-click a category (or pick it in the menu) to see its tiles: add, delete, reorder and edit them (name, command with *Browse...* for `.exe`/`.lnk`/`.url`, label, colour, background, logo). Picked images are copied to `Images\<category>\background|logo\<TileName>.<ext>`; renaming a tile renames its images too. The preview shows the tile as the launcher draws it.
   - **Sorting the tiles**: under **All tiles**, **Order** picks an order: *Name A–Z*, *Name Z–A*, *Recently added* (the date the tile was added, `Added=`; tiles without one go last), *Recently played* (the last launch: counted by Raintile, Steam's, or measured), *Most launched* (launches counted by Raintile) or *Most play time* (Steam's play time plus the one measured for the other games). Ties keep the order they had.
     - **Sort now** puts the tiles in that order once; you can still drag them afterwards.
@@ -488,6 +491,18 @@ With `CheckUpdates=1` (Options > Advanced) the skin asks GitHub for the latest r
 - Either way your data is not touched, and only files of this repository's releases on GitHub (https) are downloaded, into a new temporary folder, and checked to be a Rainmeter package before they are used. Without the Options program (a copy of the repository) the PowerShell window only has the installer.
 - **Check now** asks GitHub again; **Release page** opens the release on GitHub.
 
+### Checks and tests
+
+`python tools/check.py` checks a copy of the repository before a commit; the **checks** job of the **Release package** workflow runs it on every pull request, on Windows. It needs Python 3, Windows PowerShell and `lupa` (`pip install lupa`, which brings Lua 5.1, the version of Rainmeter). It takes a few seconds.
+
+- **Checks on the files**: scripts and `.ini`/`.inc` files ASCII only and without BOM; every `.ps1` parses with Windows PowerShell 5.1 (so no PowerShell 7 syntax); `Options.xaml` and the JSON files load; `Raintile.lua` compiles with Lua 5.1 (also the limit of 200 locals); the widget gallery points to files that exist; every setting of `Settings.inc` is in the Options schema; `GRID_VERSION` is bumped when `writeGrid()` changes; every page of `docs\` goes to the wiki.
+- **PowerShell tests** (`tests\ps\`): `Data.ps1` run on temporary folders (first run, a second run that changes nothing, your values kept through an update, the backup of the installer), and the cleaning of tile names (`Get-TileName` of `Scan.ps1`), which must never lead out of their folder.
+- **Lua tests** (`tests\lua\`): `Raintile.lua` runs against a small fake Rainmeter (`tests\lua\rainmeter.lua`), which reads `Raintile.ini` with its include files, keeps meters, measures and variables, runs the bangs and the ActionTimer lists and reloads the skin on `!Refresh`. The launcher is loaded full screen, in a window and docked, and used as a person would (categories, scrolling, hover, keyboard, search, the menus, launching a tile, hiding it). A test fails on anything Rainmeter would log as an error (a bang on a meter that does not exist, a script error) and on what the project does not allow: text that is not ASCII, a value on more than one line, a skin that keeps refreshing itself, an animation that never stops or a timer still running once the launcher is hidden. Sizes are estimated, not drawn: layouts can be checked (entries one under the other), pixels cannot. `python tools/check.py --tests` runs only the tests.
+
+What the fake Rainmeter cannot show (drawing, the order of the layers, real mouse moves, the Options window) is still tested live.
+
+**Before every push**: `python tools/check.py --install-hook` installs a local `pre-push` hook (in `.git\hooks`, next to any you have). From then on every commit you push is checked first, in a temporary copy of that commit (a git worktree), so uncommitted changes do not count; if a check fails the push stops: fix, commit, push again. Branches without `tools\check.py` are pushed unchecked.
+
 ### Publishing a release
 
 The work goes to the branch **`nightly`** (pull requests included); **`main`** only gets what is released:
@@ -502,7 +517,7 @@ For the update check the tag must hold the version (if it has no number, the num
 
 **Nightly builds.** On every push to the branch `nightly` the **Nightly** workflow (`.github/workflows/nightly.yml`) builds the Options program and the `.rmskin` and publishes them as the pre-release **`nightly`** (replacing the previous one). Its version is the last release plus the number of commits since it: after `v1.2.1`, `1.2.1.1`, `1.2.1.2`, ... until the next release; it is written into the package's `Raintile.ini` (`tools/build_rmskin.py --nightly-version`). So the work merged into `nightly` reaches the skins on the nightly channel at once, the others with the next release.
 
-The package holds the skin only (with the HotKey plugin from `tools/plugins/`): `README.md`, `docs\` and `tools\` stay on GitHub (Options > Info opens the Guide there).
+The package holds the skin only (with the HotKey plugin from `tools/plugins/`): `README.md`, `docs\`, `tests\` and `tools\` stay on GitHub (Options > Info opens the Guide there).
 
 In the package no *VariableFiles* are needed (settings are in the data folder) and the installer's default backup should be kept: the first update to this version recovers the user's categories and images from that backup.
 
@@ -516,7 +531,7 @@ All settings live in `Settings.inc` in [your data folder](#your-data-and-updates
 | --- | --- | --- |
 | `ScreenX`, `ScreenY`, `ScreenW`, `ScreenH` | `#SCREENAREA...#` | area of the launcher. Use `#WORKAREA...#` to keep the taskbar free, or `#SCREENAREAWIDTH@2#` (etc.) for another monitor |
 | `LauncherMode` | `Fullscreen` | `Fullscreen`, `Window` or `Dock`: see [Full screen, window or docked](#full-screen-window-or-docked) |
-| `WindowW`, `WindowH` | `60%`, `70%` | size of the window (pixels or % of the area) |
+| `WindowW`, `WindowH` | `60%`, `70%` | size of the window (pixels or % of the area; for the window the whole screen counts as its work area, without the taskbar) |
 | `DockSide` | `Left` | side it is docked on: `Left`, `Right`, `Top`, `Bottom` |
 | `DockSize` | `30%` | width when docked left or right, height when docked at the top or bottom (pixels or % of the area) |
 | `DockEdge` | `1` | docked: it also opens when the mouse rests on that edge of the screen |

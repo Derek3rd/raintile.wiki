@@ -1,4 +1,4 @@
-> This page is written from [`docs/`](https://github.com/Derek3rd/raintile/tree/nightly/docs) of the repository; edits go there, not here.
+> This page is written from [`docs/`](https://github.com/Derek3rd/raintile/tree/main/docs) of the repository; edits go there, not here.
 
 # Raintile
 
@@ -6,4 +6,5 @@ A tile launcher for Rainmeter: your games, apps and links in categories, full sc
 
 - [Guide](Guide): installing, using and setting up Raintile, every setting.
 - [Writing widgets](Writing-widgets): custom widgets and what Raintile offers them.
+- [Options window UI](Options-window-UI): the rules for changes to the Options window.
 - [Downloads](https://github.com/Derek3rd/raintile/releases): the releases and the nightly build.
